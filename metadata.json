@@ -1,0 +1,6 @@
+{
+  "name": "MP3 কনভার্টার",
+  "description": "ভিডিও থেকে সহজেই উচ্চমানের MP3 অডিও তৈরি ও সংরক্ষণ করার অ্যান্ড্রয়েড অ্যাপ",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

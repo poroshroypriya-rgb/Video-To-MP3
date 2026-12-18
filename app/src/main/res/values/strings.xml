@@ -1,0 +1,91 @@
+<resources>
+    <string name="app_name">MP3 কনভার্টার</string>
+    <string name="tab_convert">কনভার্ট</string>
+    <string name="tab_srt">বাংলা SRT</string>
+    <string name="tab_saved">সংরক্ষিত MP3</string>
+    <string name="hero_title">ভিডিও থেকে MP3 স্টুডিও</string>
+    <string name="hero_subtitle">যেকোনো ভিডিও থেকে দ্রুত ও পরিষ্কার MP3 অডিও তৈরি করে ডিভাইসে সেভ করুন</string>
+    <string name="pick_video_primary">ভিডিও বেছে নিন</string>
+    <string name="pick_video_files">ফাইল ম্যানেজার থেকে</string>
+    <string name="change_video">অন্য ভিডিও নিন</string>
+    <string name="output_filename_label">MP3 ফাইলের নাম</string>
+    <string name="bitrate_label">অডিও কোয়ালিটি (বিটরেট)</string>
+    <string name="bitrate_128">128 kbps · ছোট সাইজ</string>
+    <string name="bitrate_192">192 kbps · স্ট্যান্ডার্ড</string>
+    <string name="bitrate_320">320 kbps · হাই কোয়ালিটি</string>
+    <string name="trim_audio_label">অংশ কাটছাঁট করুন (Trim)</string>
+    <string name="convert_now">MP3 তৈরি করুন</string>
+    <string name="cancel_conversion">বাতিল করুন</string>
+    <string name="converting_title">MP3 তৈরি হচ্ছে…</string>
+    <string name="converting_decoding">ভিডিও থেকে অডিও ডিকোড করা হচ্ছে…</string>
+    <string name="converting_encoding">MP3 ফরম্যাটে এনকোড করা হচ্ছে…</string>
+    <string name="converting_saving">ডিভাইসে সেভ করা হচ্ছে…</string>
+    <string name="conversion_success_title">MP3 সফলভাবে সেভ হয়েছে!</string>
+    <string name="saved_location_music">সেভ হয়েছে: Music/MP3Converter</string>
+    <string name="saved_location_app">সেভ হয়েছে: অ্যাপ মিউজিক ফোল্ডার</string>
+    <string name="play_now">শুনুন</string>
+    <string name="save_as">অন্য ফোল্ডারে সেভ</string>
+    <string name="share_mp3">শেয়ার করুন</string>
+    <string name="saved_list_title">সংরক্ষিত MP3 ফাইলসমূহ</string>
+    <string name="saved_empty_title">এখনও কোনো MP3 সেভ করা হয়নি</string>
+    <string name="saved_empty_subtitle">কনভার্ট ট্যাব থেকে একটি ভিডিও বেছে নিয়ে প্রথম MP3 তৈরি করুন</string>
+    <string name="rename_title">নাম পরিবর্তন করুন</string>
+    <string name="delete_title">MP3 মুছে ফেলবেন?</string>
+    <string name="delete_message">এই MP3 ফাইলটি ডিভাইস থেকে স্থায়ীভাবে মুছে যাবে।</string>
+    <string name="confirm">নিশ্চিত করুন</string>
+    <string name="cancel">বাতিল</string>
+    <string name="save">সেভ</string>
+    <string name="error_no_audio_track">এই ভিডিওটিতে কোনো অডিও ট্র্যাক পাওয়া যায়নি।</string>
+    <string name="error_conversion_failed">কনভার্ট করতে সমস্যা হয়েছে। অনুগ্রহ করে অন্য ভিডিও চেষ্টা করুন।</string>
+    <string name="saved_to_custom_success">নির্বাচিত ফোল্ডারে MP3 সেভ হয়েছে!</string>
+
+    <!-- Bengali SRT Converter Strings -->
+    <string name="srt_hero_title">MP3 থেকে বাংলা SRT স্টুডিও</string>
+    <string name="srt_hero_subtitle">যেকোনো MP3 অডিও আপলোড করে নিখুঁত টাইমস্ট্যাম্পসহ বাংলা সাবটাইটেল (.srt) তৈরি ও ডাউনলোড করুন</string>
+    <string name="srt_upload_mp3">MP3 আপলোড করুন</string>
+    <string name="srt_from_saved">সংরক্ষিত MP3 থেকে</string>
+    <string name="srt_output_filename_label">SRT ফাইলের নাম</string>
+    <string name="srt_generate_now">বাংলা SRT তৈরি করুন</string>
+    <string name="srt_stage_preparing">অডিও ফাইল প্রস্তুত করা হচ্ছে…</string>
+    <string name="srt_stage_transcribing">AI ভয়েস শুনে বাংলা SRT তৈরি করছে…</string>
+    <string name="srt_stage_formatting">টাইমস্ট্যাম্প ও SRT ফরম্যাট যাচাই করা হচ্ছে…</string>
+    <string name="srt_success_title">বাংলা SRT সফলভাবে তৈরি হয়েছে!</string>
+    <string name="srt_saved_location_downloads">সেভ হয়েছে: Download/MP3Converter</string>
+    <string name="srt_saved_location_app">সেভ হয়েছে: অ্যাপ ডকুমেন্টস ফোল্ডার</string>
+    <string name="srt_download_button">SRT ডাউনলোড করুন</string>
+    <string name="srt_copy_button">কপি</string>
+    <string name="srt_copied_message">বাংলা SRT টেক্সট কপি হয়েছে!</string>
+    <string name="srt_downloaded_message">নির্বাচিত ফোল্ডারে .srt ফাইল ডাউনলোড হয়েছে!</string>
+    <string name="srt_preview_cues">সাবটাইটেল লাইন</string>
+    <string name="srt_preview_raw">Raw .SRT ফাইল</string>
+    <string name="srt_edit_cue_title">সাবটাইটেল এডিট করুন</string>
+    <string name="srt_convert_action">বাংলা SRT করুন</string>
+    <string name="srt_error_too_large">অডিও ফাইলটি অনেক বড় (২০ MB সীমা)। অনুগ্রহ করে ছোট MP3 ব্যবহার করুন।</string>
+    <string name="srt_error_no_speech">অডিওতে কোনো স্পষ্ট ভয়েস বা কথা পাওয়া যায়নি।</string>
+    <string name="srt_error_timeout">সময় বেশি লেগে যাওয়ায় অনুরোধটি ব্যর্থ হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।</string>
+
+    <!-- Google API Link Configuration Strings -->
+    <string name="api_link_card_title">Google API সংযোগ</string>
+    <string name="api_link_connected">সংযুক্ত আছে</string>
+    <string name="api_link_not_connected">সংযুক্ত নয়</string>
+    <string name="api_link_subtitle">বাংলা SRT তৈরির জন্য আপনার Google Gemini API লিংক বা API Key দিন</string>
+    <string name="api_url_label">Google API লিংক (URL)</string>
+    <string name="api_key_label">API Key (যদি লিংকের ভেতর না থাকে)</string>
+    <string name="api_save_link">সেভ ও সংযুক্ত করুন</string>
+    <string name="api_test_link">যাচাই করুন</string>
+    <string name="api_clear_link">মুছুন</string>
+    <string name="api_edit_link">পরিবর্তন</string>
+    <string name="api_missing_error">অনুগ্রহ করে প্রথমে আপনার Google API লিংক বা API Key সেভ করুন।</string>
+    <string name="api_saved_message">Google API সংযোগ সেভ হয়েছে!</string>
+    <string name="api_test_success">Google API সংযোগ সফলভাবে যাচাই হয়েছে!</string>
+
+    <!-- Custom Audio Duration Strings -->
+    <string name="srt_duration_title">অডিওর সময়কাল (মিনিট ও সেকেন্ড)</string>
+    <string name="srt_duration_hint">যেমন: ২ মিনিট ৫৫ সেকেন্ডের জন্য মিনিটে 2 এবং সেকেন্ডে 55 লিখুন — সেই অনুযায়ী SRT তৈরি হবে</string>
+    <string name="srt_duration_minutes_label">মিনিট</string>
+    <string name="srt_duration_seconds_label">সেকেন্ড</string>
+    <string name="srt_duration_minutes_suffix">মি.</string>
+    <string name="srt_duration_seconds_suffix">সে.</string>
+    <string name="srt_duration_use_detected">ফাইলের সময় (%1$s) নিন</string>
+    <string name="srt_duration_total_preview">নির্ধারিত সময়কাল: %1$s</string>
+</resources>

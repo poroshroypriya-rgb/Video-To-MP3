@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <external-files-path
+        name="music_files"
+        path="Music/" />
+    <external-files-path
+        name="document_files"
+        path="Documents/" />
+    <cache-path
+        name="cache_files"
+        path="/" />
+</paths>
