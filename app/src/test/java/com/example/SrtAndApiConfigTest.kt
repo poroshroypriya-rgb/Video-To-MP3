@@ -61,6 +61,11 @@ class SrtAndApiConfigTest {
         val srt = SrtFormatter.buildSrtString(cues)
         assertTrue(srt.contains("00:00:00,500 --> 00:00:03,500"))
         assertTrue(srt.contains("00:02:53,000 --> 00:02:55,000"))
+
+        val fenced = "```json\n{\"segments\":[{\"startMs\":0,\"endMs\":1200,\"text\":\"হ্যালো\"}]}\n```"
+        val (_, fencedCues) = SrtFormatter.parseSrtJson(fenced, audioDurationMs = 175_000L)
+        assertEquals(1, fencedCues.size)
+        assertEquals("হ্যালো", fencedCues[0].text)
     }
 
     @Test

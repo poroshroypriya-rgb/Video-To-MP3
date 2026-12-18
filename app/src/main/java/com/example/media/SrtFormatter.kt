@@ -111,7 +111,13 @@ object SrtFormatter {
         jsonString: String,
         audioDurationMs: Long,
     ): Pair<String?, List<SrtCue>> {
-        val root = JSONObject(jsonString)
+        val cleanedJson = jsonString.trim()
+            .removePrefix("```json")
+            .removePrefix("```JSON")
+            .removePrefix("```")
+            .removeSuffix("```")
+            .trim()
+        val root = JSONObject(cleanedJson)
         val language = root.optString("languageDetected").takeIf { it.isNotBlank() }
         val segmentsArray = root.getJSONArray("segments")
         val rawCues = ArrayList<SrtCue>(segmentsArray.length())
