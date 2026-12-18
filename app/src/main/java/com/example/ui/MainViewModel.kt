@@ -99,7 +99,19 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             val savedKbps = prefs[bitrateKey]
             val bitrate = AudioBitrate.entries.find { it.kbps == savedKbps } ?: AudioBitrate.STANDARD_192
 
-            val savedUrl = prefs[googleApiUrlKey].orEmpty().ifBlank { DEFAULT_GOOGLE_GEMINI_URL }
+            val rawSavedUrl = prefs[googleApiUrlKey].orEmpty()
+            val savedUrl = if (rawSavedUrl.isBlank() ||
+                rawSavedUrl == "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent"
+            ) {
+                if (rawSavedUrl.isNotBlank()) {
+                    getApplication<Application>().settingsDataStore.edit { editable ->
+                        editable[googleApiUrlKey] = DEFAULT_GOOGLE_GEMINI_URL
+                    }
+                }
+                DEFAULT_GOOGLE_GEMINI_URL
+            } else {
+                rawSavedUrl
+            }
             val savedKey = prefs[googleApiKeyPref].orEmpty()
             val resolved = GoogleApiLinkResolver.resolve(savedUrl, savedKey)
 

@@ -25,7 +25,7 @@ import kotlin.coroutines.coroutineContext
 private const val TAG = "BengaliSrtAiService"
 
 const val DEFAULT_GOOGLE_GEMINI_URL =
-    "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent"
+    "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent"
 
 data class ResolvedGoogleApiConfig(
     val endpointUrl: String,
@@ -94,8 +94,8 @@ object GoogleApiLinkResolver {
         return when {
             noTrailingSlash.contains("/models/") -> "$noTrailingSlash:generateContent"
             noTrailingSlash.endsWith("/v1beta") || noTrailingSlash.endsWith("/v1") ->
-                "$noTrailingSlash/models/gemini-2.5-flash:generateContent"
-            else -> "$noTrailingSlash/v1beta/models/gemini-2.5-flash:generateContent"
+                "$noTrailingSlash/models/gemini-3.5-flash-lite:generateContent"
+            else -> "$noTrailingSlash/v1beta/models/gemini-3.5-flash-lite:generateContent"
         }
     }
 }
@@ -215,7 +215,11 @@ class BengaliSrtAiService {
         )
     }
 
-    private fun executePost(config: ResolvedGoogleApiConfig, jsonPayload: String): String {
+    private fun executePost(
+        config: ResolvedGoogleApiConfig,
+        jsonPayload: String,
+        allowDeprecatedModelFallback: Boolean = true,
+    ): String {
         val mediaType = "application/json; charset=utf-8".toMediaType()
         val requestBuilder = Request.Builder()
             .url(config.endpointUrl)
@@ -231,6 +235,19 @@ class BengaliSrtAiService {
             if (!response.isSuccessful) {
                 val apiErrorMessage = extractApiError(bodyString)
                 val finalMessage = apiErrorMessage ?: "HTTP ${response.code}: ${response.message}"
+                if (allowDeprecatedModelFallback &&
+                    config.endpointUrl.startsWith("https://generativelanguage.googleapis.com") &&
+                    config.endpointUrl != DEFAULT_GOOGLE_GEMINI_URL &&
+                    (finalMessage.contains("no longer available", ignoreCase = true) ||
+                        finalMessage.contains("gemini-2.5-flash", ignoreCase = true))
+                ) {
+                    Log.w(TAG, "Deprecated model rejected; retrying with gemini-3.5-flash-lite")
+                    return executePost(
+                        config = config.copy(endpointUrl = DEFAULT_GOOGLE_GEMINI_URL),
+                        jsonPayload = jsonPayload,
+                        allowDeprecatedModelFallback = false,
+                    )
+                }
                 Log.e(TAG, "Google API HTTP ${response.code}: $finalMessage")
                 throw IOException(finalMessage)
             }

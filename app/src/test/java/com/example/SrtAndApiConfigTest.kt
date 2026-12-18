@@ -79,7 +79,7 @@ class SrtAndApiConfigTest {
         assertEquals("AIzaTestKey123", plainKeyInUrl.apiKey)
 
         val inlineKeyUrl = GoogleApiLinkResolver.resolve(
-            "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=AIzaInline99",
+            "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=AIzaInline99",
             "",
         )
         assertTrue(inlineKeyUrl.isConfigured)
@@ -104,7 +104,7 @@ class SrtAndApiConfigTest {
         val customProxy = GoogleApiLinkResolver.resolve("https://my-proxy.example.com/v1beta", "")
         assertTrue(customProxy.isConfigured)
         assertEquals(
-            "https://my-proxy.example.com/v1beta/models/gemini-2.5-flash:generateContent",
+            "https://my-proxy.example.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
             customProxy.endpointUrl,
         )
     }
